@@ -1,18 +1,18 @@
-#Sistema de Controle de Tarefas
+# Sistema de Controle de Tarefas
 
 Aplicação web simples desenvolvida com JavaScript e HTML para praticar operações de CRUD. Os dados são armazenados no LocalStorage, simulando persistência de banco de dados.
 
-##Funcionalidades
+## Funcionalidades
 - Adicionar tarefas
 - Editar tarefas
 - Deletar tarefas
 - Armazenamento no LocalStorage
 
-##Tecnologias utilizadas
+## Tecnologias utilizadas
 - HTML
 - JavaScript
 
-##Objetivo
+## Objetivo
 Praticar conceitos de:
 - Manipulação do DOM
 - Arrays e objetos
