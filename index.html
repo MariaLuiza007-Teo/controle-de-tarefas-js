@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Tarefas</title>
+</head> 
+<body>
+    <h1>Sistema de Controle de Tarefas</h1>
+    <p> Adicione sua tarefa</p>
+    <input id="entrada" type="text" value="" />
+    <button onclick="salvarDados()">Salvar</button>
+
+    <br>
+    <p>Tarefa a fazer:</p>
+
+    <div id="editar"></div>
+    
+    <div>
+        <ul id="resultados"></ul>
+    </div>
+
+    <script>
+        function salvarNoLocalStorage(){
+            localStorage.setItem("tarefas", JSON.stringify(listaDeTarefas));
+        }
+
+        let listaDeTarefas = []; //elemento
+        let index = 0;
+        let dadosSalvos = localStorage.getItem("tarefas");
+        
+        if(dadosSalvos){
+            listaDeTarefas = JSON.parse(dadosSalvos);
+            index = listaDeTarefas.length;
+            mostrar();
+        }
+
+        function salvarDados(){
+            let entrada = document.getElementById("entrada").value;
+
+            if(entrada.trim() === ""){
+                alert("Digite uma tarefa!");
+            return;
+            }
+
+            let entradaObj = {
+                id: index,
+                texto: entrada
+            };
+            index++
+            listaDeTarefas.push(entradaObj);
+            document.getElementById("entrada").value = "";
+            salvarNoLocalStorage();
+            mostrar();
+        };
+
+        function mostrar (){
+            let ul = document.getElementById("resultados"); //div nao tem valor
+            let html = "";
+            listaDeTarefas.forEach(elemento =>{
+                html += `<li>
+                    ${elemento.texto} <button onclick="editar(${elemento.id})">Editar</button>
+                    <button onclick="deletar(${elemento.id})">Deletar</button>
+                </li>`
+            });
+
+            ul.innerHTML = html;
+        };
+
+        function editar(id){
+            let resultado = listaDeTarefas.find(obj => obj.id === id);
+            let html = `<input type="text" id="textoParaEditar">
+                <button onclick="editarDados(${id})">Editar</button>`
+            let diveditar = document.getElementById('editar');
+            diveditar.innerHTML = html;
+        };
+
+        function editarDados(id){
+            let textoParaEditar = document.getElementById("textoParaEditar").value;
+            let resultado = listaDeTarefas.find(obj => obj.id === id);
+            resultado.texto = textoParaEditar;
+            salvarNoLocalStorage();
+            mostrar();
+            let diveditar = document.getElementById('editar');
+            diveditar.innerHTML = "";
+        };
+
+        function deletar (id){
+            if(confirm("Deseja realmente deletar?")){
+                listaDeTarefas = listaDeTarefas.filter(obj => obj.id !== id);
+                salvarNoLocalStorage();
+                mostrar();
+            }
+        };
+
+    </script>
+</body>
+</html>
